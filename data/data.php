@@ -42,11 +42,11 @@ if(!isset($_SESSION['users'])){
     $_SESSION['users'] = [
         [
             'id' => 1,
-            'name' => 'Ben Thiam'
+            'nom' => 'Ben Thiam'
         ],
         [
             'id' => 2,
-            'name' => 'Seydina Thiam'
+            'nom' => 'Seydina Thiam'
         ]
     ];
 }

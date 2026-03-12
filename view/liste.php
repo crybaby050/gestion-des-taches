@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/../controller/tacheController.php';
+?>
+
 <body class="bg-gray-100 p-6 font-sans">
 
     <!-- Div principale -->
@@ -57,14 +61,15 @@
                 <!-- Corps du tableau -->
                 <tbody class="bg-white divide-y divide-gray-100">
                     <!-- Ligne 1 : tâche en cours -->
+                    <?php foreach($taches as $tache): ?>
                     <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-800">Réunion projet</td>
-                        <td class="px-6 py-4 text-gray-600">Préparer la présentation pour la réunion</td>
-                        <td class="px-6 py-4 text-gray-700">15/05/2025</td>
+                        <td class="px-6 py-4 font-medium text-gray-800"><?= $tache['libelle'] ?></td>
+                        <td class="px-6 py-4 text-gray-600"><?= $tache['description'] ?></td>
+                        <td class="px-6 py-4 text-gray-700"><?= $tache['date'] ?></td>
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">
                                 <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span>
-                                En cours
+                                <?= $tache['id_user'] ?>
                             </span>
                         </td>
                         <td class="px-6 py-4">
@@ -73,40 +78,7 @@
                             </button>
                         </td>
                     </tr>
-                    <!-- Ligne 2 : tâche terminée -->
-                    <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-800">Mise à jour site</td>
-                        <td class="px-6 py-4 text-gray-600">Mettre à jour la page d'accueil</td>
-                        <td class="px-6 py-4 text-gray-700">10/05/2025</td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
-                                <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
-                                Terminé
-                            </span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <button class="text-red-600 hover:text-red-800 hover:bg-red-50 p-2 rounded-lg transition-all" title="Supprimer">
-                                <i class="fas fa-trash-alt text-lg"></i>
-                            </button>
-                        </td>
-                    </tr>
-                    <!-- Ligne 3 : tâche en cours -->
-                    <tr class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-800">Rédaction rapport</td>
-                        <td class="px-6 py-4 text-gray-600">Rapport trimestriel à finaliser</td>
-                        <td class="px-6 py-4 text-gray-700">20/05/2025</td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">
-                                <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span>
-                                En cours
-                            </span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <button class="text-red-600 hover:text-red-800 hover:bg-red-50 p-2 rounded-lg transition-all" title="Supprimer">
-                                <i class="fas fa-trash-alt text-lg"></i>
-                            </button>
-                        </td>
-                    </tr>
+                    <?php endforeach ?>
                 </tbody>
             </table>
         </div>
