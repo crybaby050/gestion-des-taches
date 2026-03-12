@@ -1,5 +1,7 @@
 <?php
 session_start();
+//session_unset();
+//session_destroy();
 
 if(!isset($_SESSION['taches'])){
     $_SESSION['taches'] = [
@@ -28,10 +30,10 @@ if(!isset($_SESSION['taches'])){
             'id_user' => 2
         ],
         [
-            'id' => 3,
-            'libelle' => "Tache 3",
+            'id' => 4,
+            'libelle' => "Tache 4",
             'date' => '01-02-2005',
-            'description' => "Ceci est la description unique de la tache 3",
+            'description' => "Ceci est la description unique de la tache 4",
             'etat' => 1,
             'id_user' => 1
         ]

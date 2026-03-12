@@ -23,3 +23,30 @@ function newId() {
     }
     return $maxId + 1;
 }
+//fonction qui me permet d'afficher l'etat de la tache
+function etatTache($tache){
+    if($tache['etat'] == 1){
+        return "En cours";
+    }else{
+        return "Terminer";
+    }
+}
+//fonction qui me permet de faire des etats un chiffre
+function toEtatToNum($etat){
+    if(strtolower($etat) == 'termine'){
+        return 0;
+    }else{
+        return 1;
+    }
+}
+//filtre de tache par etat
+function filterTache($taches,$fil){
+    $filtre = [];
+    foreach($taches as $tache){
+        if($tache['etat'] == toEtatToNum($fil)){
+            $filtre[] = $tache;
+        }
+    }
+    return $filtre;
+}
+

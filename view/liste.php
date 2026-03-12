@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../controller/tacheController.php';
+//var_dump($taches)
 ?>
 
 <body class="bg-gray-100 p-6 font-sans">
@@ -35,14 +36,18 @@ require_once __DIR__ . '/../controller/tacheController.php';
             </button>
 
             <!-- Filtre par état (select) avec effet hover -->
-            <div class="flex items-center gap-3">
+            <form method="GET" action="<?= WEBROOT ?>?page=liste" class="flex items-center gap-3">
                 <label for="etatFiltre" class="text-sm font-medium text-gray-600">Filtrer par état :</label>
-                <select id="etatFiltre" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-xl focus:ring-blue-500 focus:border-blue-500 block p-2.5 pr-8 cursor-pointer hover:bg-gray-100 hover:border-gray-400 transition-colors shadow-sm">
-                    <option value="all">Tous les états</option>
-                    <option value="en-cours">En cours</option>
+                <select name="etat" id="etatFiltre" class="bg-gray-50 border border-gray-300 
+                    text-gray-900 text-sm rounded-xl focus:ring-blue-500 focus:border-blue-500 
+                    block p-2.5 pr-8 cursor-pointer hover:bg-gray-100 hover:border-gray-400 transition-colors shadow-sm">
+                    <option value="En cours">En cours</option>
                     <option value="termine">Terminé</option>
                 </select>
-            </div>
+                <button name="filtrer" type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+                    Filtrer
+                </button>
+            </form>
         </div>
 
         <!-- Tableau des tâches -->
@@ -69,13 +74,20 @@ require_once __DIR__ . '/../controller/tacheController.php';
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">
                                 <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span>
-                                <?= $tache['id_user'] ?>
+                                <?= etatTache($tache) ?>
                             </span>
                         </td>
                         <td class="px-6 py-4">
-                            <button class="text-red-600 hover:text-red-800 hover:bg-red-50 p-2 rounded-lg transition-all" title="Supprimer">
-                                <i class="fas fa-trash-alt text-lg"></i>
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button class="text-green-600 hover:text-green-800 hover:bg-green-50 pl-2 pr-2 rounded-full transition-all bg-green-200" title="Terminer">
+                                    <i class="fas fa-check-circle text-lg"></i>
+                                    <a href="<?= WEBROOT ?>?page=terminer&id=<?= $tache['id'] ?>"><span class="text-xs font-medium ">Terminer</span></a>
+                                </button>
+                                <button class="text-red-600 hover:text-red-800 hover:bg-red-50 pl-2 pr-2 rounded-full transition-all bg-red-200" title="Supprimer">
+                                    <i class="fas fa-trash-alt text-lg"></i>
+                                    <a href="<?= WEBROOT ?>?page=supprimer&id=<?= $tache['id'] ?>"><span class="text-xs font-medium">Supprimer</span></a>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                     <?php endforeach ?>
