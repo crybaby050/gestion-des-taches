@@ -32,7 +32,7 @@ require_once __DIR__ . '/../controller/tacheController.php';
             <!-- Bouton ajouter une tâche (gauche) -->
             <button class="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-medium py-2.5 px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
                 <i class="fas fa-plus-circle text-lg"></i>
-                <span>Ajouter une tâche</span>
+                <a href="<?= WEBROOT ?>?page=ajout"><span>Ajouter une tâche</span></a>
             </button>
 
             <!-- Filtre par état (select) avec effet hover -->
@@ -47,6 +47,9 @@ require_once __DIR__ . '/../controller/tacheController.php';
                 <button name="filtrer" type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
                     Filtrer
                 </button>
+                <a href="<?= WEBROOT ?>?page=liste" class="bg-gray-500 hover:bg-gray-600 text-white font-medium py-2.5 px-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+                    Annuler le filtre
+                </a>
             </form>
         </div>
 
@@ -93,11 +96,6 @@ require_once __DIR__ . '/../controller/tacheController.php';
                     <?php endforeach ?>
                 </tbody>
             </table>
-        </div>
-
-        <!-- Ligne d'information supplémentaire (optionnel) -->
-        <div class="mt-4 text-right text-sm text-gray-400 italic">
-            3 tâches affichées
         </div>
     </div>
 
