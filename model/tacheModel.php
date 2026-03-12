@@ -13,3 +13,13 @@ function getAllTachesForUser(int $id):array{
     }
     return $tab;
 }
+//fonction qui me retourne n=un nouveau id
+function newId() {
+    $maxId = 0;
+    foreach ($_SESSION['articles'] as $article) {
+        if ($article['id'] > $maxId) {
+            $maxId = $article['id'];
+        }
+    }
+    return $maxId + 1;
+}
