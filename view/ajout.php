@@ -37,7 +37,7 @@
             <!-- Champ Libellé -->
             <div>
                 <label for="libelle" class="block text-sm font-medium text-gray-700 mb-2">Libellé</label>
-                <input type="text" id="libelle" name="libelle" required
+                <input type="text" id="libelle" name="libelle"
                     class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                     placeholder="Ex: Réunion projet">
             </div>
@@ -45,7 +45,7 @@
             <!-- Champ Description (text area) -->
             <div>
                 <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                <textarea id="description" name="description" rows="5" required
+                <textarea id="description" name="description" rows="5"
                     class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-y"
                     placeholder="Décrivez la tâche en détail..."></textarea>
             </div>
@@ -53,7 +53,7 @@
             <!-- Champ Date -->
             <div>
                 <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Date</label>
-                <input type="date" id="date" name="date" required
+                <input type="date" id="date" name="date" 
                     class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
             </div>
 

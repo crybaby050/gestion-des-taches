@@ -9,7 +9,7 @@ function dd($test)
     die("Yallah bakhna");
 }
 
-function loadView(string $view,array $datas=[],string $layout="base") 
+function loadView(string $view,array $datas=[],string $layout="tache") 
 {
     ob_start();
     extract($datas);
