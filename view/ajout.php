@@ -59,8 +59,9 @@
 
             <!-- Boutons d'action -->
             <div class="flex items-center gap-4 pt-4">
-                <button type="submit" 
-                    class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-medium py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+                <button type="submit" name="enregistrer" 
+                    class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 
+                    text-white font-medium py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
                     <i class="fas fa-save mr-2"></i>
                     Enregistrer
                 </button>

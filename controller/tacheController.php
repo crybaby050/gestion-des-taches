@@ -9,3 +9,10 @@ if(isset($_GET['etat']) && !empty($_GET['etat'])){
     $etat = trim($_GET['etat']);
     $taches = filterTache($taches, $etat);
 }
+
+if(isset($_POST['enregistrer'])){
+    $libelle = trim($_POST['libelle']);
+    $desc = trim($_POST['description']);
+    $date = trim($_POST['date']);
+    addTache($libelle,$desc,$date);
+}

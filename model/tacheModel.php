@@ -16,9 +16,9 @@ function getAllTachesForUser(int $id):array{
 //fonction qui me retourne n=un nouveau id
 function newId() {
     $maxId = 0;
-    foreach ($_SESSION['articles'] as $article) {
-        if ($article['id'] > $maxId) {
-            $maxId = $article['id'];
+    foreach ($_SESSION['taches'] as $tache) {
+        if ($tache['id'] > $maxId) {
+            $maxId = $tache['id'];
         }
     }
     return $maxId + 1;
@@ -49,4 +49,15 @@ function filterTache($taches,$fil){
     }
     return $filtre;
 }
-
+//enregistrement d'une nouvelle tache
+function addTache($libelle,$desc,$date){
+    $newTache = [
+        'id' => newId(),
+        'libelle' => $libelle,        
+        'description' => $desc,
+        'date' => $date,
+        'etat' => 1
+    ];
+    $_SESSION['taches'][] = $newTache;
+}
+?>
