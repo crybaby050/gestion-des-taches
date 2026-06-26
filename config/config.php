@@ -1,16 +1,27 @@
 <?php
-function getPDO(){
-    try{
-        return new PDO(
-            "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8;port=3306",
-            DB_USER,
-            DB_PASSWORD,
-            [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+function getConnexion(): PDO {
+    static $pdo = null;
+
+    // static = on crée la connexion une seule fois, on la réutilise ensuite
+    if ($pdo === null) {
+        try {
+            $host     = 'localhost';
+            $port     = '5432';
+            $dbname   = 'horizonblog';
+            $user     = 'postgres';
+            $password = 'seydinathiam05';
+
+            $dsn = "pgsql:host=$host;port=$port;dbname=$dbname;";
+
+            $pdo = new PDO($dsn, $user, $password, [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-            ]
-        );
-    }catch(PDOException $e){
-        die("Erreur PDO : " . $e->getMessage());
+            ]);
+
+        } catch (PDOException $e) {
+            die("Erreur de connexion : " . $e->getMessage());
+        }
     }
+
+    return $pdo;
 }

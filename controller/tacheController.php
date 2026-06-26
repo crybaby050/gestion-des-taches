@@ -9,7 +9,7 @@ $liste = function () {
 
     $taches = getAllTachesForUser(1, $etat);
 
-    loadView("tache", [
+    loadView("liste", [
         "taches" => $taches
     ]);
 };

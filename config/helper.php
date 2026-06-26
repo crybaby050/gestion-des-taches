@@ -45,16 +45,16 @@ function dd($test): void {
  * @param array  $datas   Variables à extraire dans la vue
  * @param string $layout  Nom du layout (dans view/layout/)
  */
-function loadView(string $view, array $datas = [], string $layout = "base"): void {
+function loadView(string $view, array $datas = [], string $layout = "tache"): void {
     ob_start();
     extract($datas);
-    require_once ROOT . "view/" . $view . ".php";
+    require_once ROOT . "/view/" . $view . ".php";
     $content = ob_get_clean();
 
     // L'action courante est transmise au layout pour gérer le menu actif
     $currentAction = $GLOBALS['currentAction'] ?? '';
 
-    require_once ROOT . "view/layout/$layout.layout.php";
+    require_once ROOT . "/view/layout/" . $layout . ".layout.php";
 }
 
 /**

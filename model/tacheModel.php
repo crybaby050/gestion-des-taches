@@ -18,7 +18,7 @@ function getAllTachesForUser(int $id, ?string $etat = null): array
         ':id' => $id
     ];
 
-    if (!empty($etat)) {
+    if ($etat !== null && $etat !== '') {
         $sql .= " AND etat = :etat";
         $params[':etat'] = toEtatToNum($etat);
     }
