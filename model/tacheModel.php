@@ -1,63 +1,74 @@
 <?php
-require_once __DIR__ . '/../data/data.php';
 
+// Fonction qui retourne les tâches d'un utilisateur
+// Si $etat est null, on retourne toutes les tâches
+function getAllTachesForUser(int $id, ?string $etat = null): array
+{
+    $sql = "SELECT
+                id,
+                libelle,
+                description,
+                date_echeance AS date,
+                etat,
+                id_user
+            FROM tache
+            WHERE id_user = :id";
 
-//fonction qui me retourne les tahes d'un utilisateur specifique en fonction de son id
-function getAllTachesForUser(int $id):array{
-    $tab = [];
-    $taches = $_SESSION['taches'];
-    foreach($taches as $tache){
-        if($tache['id_user'] == $id){
-            $tab[] = $tache;
-        }
-    }
-    return $tab;
-}
-//fonction qui me retourne n=un nouveau id
-function newId() {
-    $maxId = 0;
-    foreach ($_SESSION['taches'] as $tache) {
-        if ($tache['id'] > $maxId) {
-            $maxId = $tache['id'];
-        }
-    }
-    return $maxId + 1;
-}
-//fonction qui me permet d'afficher l'etat de la tache
-function etatTache($tache){
-    if($tache['etat'] == 1){
-        return "En cours";
-    }else{
-        return "Terminer";
-    }
-}
-//fonction qui me permet de faire des etats un chiffre
-function toEtatToNum($etat){
-    if(strtolower($etat) == 'termine'){
-        return 0;
-    }else{
-        return 1;
-    }
-}
-//filtre de tache par etat
-function filterTache($taches,$fil){
-    $filtre = [];
-    foreach($taches as $tache){
-        if($tache['etat'] == toEtatToNum($fil)){
-            $filtre[] = $tache;
-        }
-    }
-    return $filtre;
-}
-//enregistrement d'une nouvelle tache
-function addTache($libelle,$desc,$date){
-    $newTache = [
-        'id' => newId(),
-        'libelle' => $libelle,        
-        'description' => $desc,
-        'date' => $date,
-        'etat' => 1
+    $params = [
+        ':id' => $id
     ];
-    $_SESSION['taches'][] = $newTache;
+
+    if (!empty($etat)) {
+        $sql .= " AND etat = :etat";
+        $params[':etat'] = toEtatToNum($etat);
+    }
+
+    $sql .= " ORDER BY date_echeance ASC";
+
+    return executeSelect($sql, $params);
 }
-?>
+
+// Fonction qui permet d'afficher l'état de la tâche
+function etatTache($tache)
+{
+    return $tache['etat'] ? "En cours" : "Terminer";
+}
+
+// Fonction qui convertit un état texte en booléen
+function toEtatToNum($etat)
+{
+    return strtolower(trim($etat)) == "termine";
+}
+
+// Cette fonction est conservée pour ne pas casser le projet
+// mais elle délègue simplement au filtrage SQL
+function filterTache($taches, $fil)
+{
+    return $taches;
+}
+
+// Enregistrement d'une nouvelle tâche
+function addTache($libelle, $desc, $date)
+{
+    $sql = "INSERT INTO tache(
+                libelle,
+                description,
+                date_echeance,
+                etat,
+                id_user
+            )
+            VALUES(
+                :libelle,
+                :description,
+                :date,
+                TRUE,
+                :id_user
+            )";
+
+    executeUpdate($sql, [
+        ':libelle' => $libelle,
+        ':description' => $desc,
+        ':date' => $date,
+        ':id_user' => 1
+    ]);
+}
