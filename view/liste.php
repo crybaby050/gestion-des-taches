@@ -2,6 +2,7 @@
 
     <!-- En-tête -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-gray-200">
+
         <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-xl font-bold shadow-md">
                 <i class="fas fa-user"></i>
@@ -17,7 +18,7 @@
         </h1>
     </div>
 
-    <!-- Barre d'actions -->
+    <!-- Actions -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
 
         <a href="<?= path('tache','ajout') ?>"
@@ -32,19 +33,19 @@
                 Filtrer :
             </label>
 
-            <select
-                name="etat"
-                class="bg-gray-50 border border-gray-300 rounded-xl p-2.5">
+            <!-- ✅ CORRECTION IMPORTANTE ICI -->
+            <select name="etat"
+                    class="bg-gray-50 border border-gray-300 rounded-xl p-2.5">
 
                 <option value="">Toutes</option>
 
-                <option value="En cours"
-                    <?= ($_GET['etat'] ?? '') == 'En cours' ? 'selected' : '' ?>>
+                <option value="1"
+                    <?= (($_GET['etat'] ?? '') === '1') ? 'selected' : '' ?>>
                     En cours
                 </option>
 
-                <option value="termine"
-                    <?= ($_GET['etat'] ?? '') == 'termine' ? 'selected' : '' ?>>
+                <option value="0"
+                    <?= (($_GET['etat'] ?? '') === '0') ? 'selected' : '' ?>>
                     Terminée
                 </option>
 
@@ -112,13 +113,13 @@
                         <?php if($tache['etat']): ?>
 
                             <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 text-xs">
-                                <?= etatTache($tache) ?>
+                                En cours
                             </span>
 
                         <?php else: ?>
 
                             <span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-xs">
-                                <?= etatTache($tache) ?>
+                                Terminée
                             </span>
 
                         <?php endif; ?>

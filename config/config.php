@@ -2,16 +2,15 @@
 function getConnexion(): PDO {
     static $pdo = null;
 
-    // static = on crée la connexion une seule fois, on la réutilise ensuite
     if ($pdo === null) {
         try {
-            $host     = 'localhost';
-            $port     = '5432';
-            $dbname   = 'horizonblog';
-            $user     = 'postgres';
-            $password = 'seydinathiam05';
+            $host     = DB_HOST;
+            $port     = DB_PORT;
+            $dbname   = DB_NAME;
+            $user     = DB_USER;
+            $password = DB_PASSWORD;
 
-            $dsn = "pgsql:host=$host;port=$port;dbname=$dbname;";
+            $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
 
             $pdo = new PDO($dsn, $user, $password, [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,

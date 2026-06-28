@@ -7,6 +7,10 @@ $liste = function () {
 
     $etat = $_GET['etat'] ?? null;
 
+    if ($etat === "") {
+        $etat = null;
+    }
+
     $taches = getAllTachesForUser(1, $etat);
 
     loadView("liste", [
@@ -33,7 +37,7 @@ $ajout = function () {
 
             addTache($libelle, $desc, $date);
 
-            redirectTo("tache", "liste");
+            
         }
     }
 

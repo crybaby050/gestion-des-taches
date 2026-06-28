@@ -1,7 +1,6 @@
 <?php
 
-// Fonction qui retourne les tâches d'un utilisateur
-// Si $etat est null, on retourne toutes les tâches
+// Récupérer les tâches d’un utilisateur avec filtre optionnel
 function getAllTachesForUser(int $id, ?string $etat = null): array
 {
     $sql = "SELECT
@@ -18,9 +17,10 @@ function getAllTachesForUser(int $id, ?string $etat = null): array
         ':id' => $id
     ];
 
-    if ($etat !== null && $etat !== '') {
+    // filtre état (optionnel)
+    if (!empty($etat)) {
         $sql .= " AND etat = :etat";
-        $params[':etat'] = toEtatToNum($etat);
+        $params[':etat'] = toEtatToBool($etat);
     }
 
     $sql .= " ORDER BY date_echeance ASC";
@@ -28,26 +28,35 @@ function getAllTachesForUser(int $id, ?string $etat = null): array
     return executeSelect($sql, $params);
 }
 
-// Fonction qui permet d'afficher l'état de la tâche
+// Affichage état
 function etatTache($tache)
 {
-    return $tache['etat'] ? "En cours" : "Terminer";
+    return $tache['etat'] ? "En cours" : "Terminé";
 }
 
-// Fonction qui convertit un état texte en booléen
-function toEtatToNum($etat)
+// Conversion texte → bool PostgreSQL
+function toEtatToBool($etat): bool
 {
-    return strtolower(trim($etat)) == "termine";
+    $etat = strtolower(trim($etat));
+
+    if ($etat === "en cours") {
+        return true;
+    }
+
+    if ($etat === "termine" || $etat === "terminé") {
+        return false;
+    }
+
+    return true; // valeur par défaut
 }
 
-// Cette fonction est conservée pour ne pas casser le projet
-// mais elle délègue simplement au filtrage SQL
+// Filtre inutile (gardé pour compatibilité)
 function filterTache($taches, $fil)
 {
     return $taches;
 }
 
-// Enregistrement d'une nouvelle tâche
+// Ajout tâche
 function addTache($libelle, $desc, $date)
 {
     $sql = "INSERT INTO tache(
