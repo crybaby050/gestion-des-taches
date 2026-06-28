@@ -1,5 +1,5 @@
-<div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
-
+<div class="w-[90%] max-w-[1800px] mx-auto bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+    
     <!-- En-tête -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-gray-200">
 
@@ -137,7 +137,7 @@
                                 <i class="fas fa-check-circle"></i>
                                 Terminer
                             </a>
-                                                        
+
                             <?php else: ?>
                             
                             <button
