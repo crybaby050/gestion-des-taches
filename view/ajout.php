@@ -33,45 +33,77 @@
         </div>
 
         <!-- Formulaire d'ajout de tâche -->
-        <form method="POST" action="" class="space-y-6">
-            <!-- Champ Libellé -->
-            <div>
-                <label for="libelle" class="block text-sm font-medium text-gray-700 mb-2">Libellé</label>
-                <input type="text" id="libelle" name="libelle"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-                    placeholder="Ex: Réunion projet">
+        <form method="POST">
+        
+            <div class="mb-6">
+        
+                <label class="block mb-2 font-semibold">
+                    Libellé
+                </label>
+        
+                <input
+                    type="text"
+                    name="libelle"
+                    class="w-full border rounded-xl p-3"
+        
+                    value="<?= htmlspecialchars($tache['libelle'] ?? $old['libelle'] ?? '') ?>">
+        
             </div>
-
-            <!-- Champ Description (text area) -->
-            <div>
-                <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                <textarea id="description" name="description" rows="5"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-y"
-                    placeholder="Décrivez la tâche en détail..."></textarea>
+        
+            <div class="mb-6">
+        
+                <label class="block mb-2 font-semibold">
+        
+                    Description
+        
+                </label>
+        
+                <textarea
+                    name="description"
+                    rows="6"
+                    class="w-full border rounded-xl p-3"><?= htmlspecialchars($tache['description'] ?? $old['description'] ?? '') ?></textarea>
+        
             </div>
-
-            <!-- Champ Date -->
-            <div>
-                <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Date</label>
-                <input type="date" id="date" name="date" 
-                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+        
+            <div class="mb-8">
+        
+                <label class="block mb-2 font-semibold">
+        
+                    Date d'échéance
+        
+                </label>
+        
+                <input
+                    type="date"
+                    name="date"
+                    class="w-full border rounded-xl p-3"
+        
+                    value="<?= htmlspecialchars($tache['date'] ?? $old['date'] ?? '') ?>">
+        
             </div>
-
-            <!-- Boutons d'action -->
-            <div class="flex items-center gap-4 pt-4">
-                <button type="submit" name="enregistrer" 
-                    class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 
-                    text-white font-medium py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
-                    <i class="fas fa-save mr-2"></i>
-                    Enregistrer
+        
+            <div class="flex gap-4">
+        
+                <button
+                    type="submit"
+                    name="<?= $tache ? 'modifier' : 'enregistrer' ?>"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl">
+        
+                    <?= $tache ? 'Mettre à jour' : 'Ajouter' ?>
+        
                 </button>
-                <a href="<?= WEBROOT ?>?page=liste" 
-                    class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-medium py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 text-center">
-                    <i class="fas fa-times mr-2"></i>
+        
+                <a href="<?= path('tache','liste') ?>"
+                    class="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-xl">
+        
                     Annuler
+        
                 </a>
+        
             </div>
+        
         </form>
+        
     </div>
 
 </body>
