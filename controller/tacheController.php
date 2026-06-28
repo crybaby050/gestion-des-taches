@@ -49,11 +49,12 @@ $ajout = function () {
 };
 
 $supprimer = function () {
-    if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+
+    if (!isset($_REQUEST['id'])) {
         redirectTo("tache", "liste");
     }
 
-    $id = (int) $_GET['id'];
+    $id = (int) $_REQUEST['id'];
 
     deleteTache($id);
 

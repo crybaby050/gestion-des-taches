@@ -93,8 +93,14 @@ function countTable(string $table): int {
 }
 
 
-function redirectTo(string $controller, string $action):void{
-    header('Location:'.WEBROOT."?controller=$controller&action=$action");
-    exit();
+function redirectTo(string $controller, string $action, ?int $id = null): void
+{
+    $url = WEBROOT . $controller . "/" . $action;
 
+    if ($id !== null) {
+        $url .= "/" . $id;
+    }
+
+    header("Location: $url");
+    exit();
 }
