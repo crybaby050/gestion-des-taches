@@ -74,7 +74,6 @@ $detail = function(){
     ]);
 };
 
-
 $modifier = function(){
 
     if(!isset($_REQUEST['id'])){
@@ -108,6 +107,16 @@ $modifier = function(){
         "tache"=>$tache,
         "errors"=>$errors
     ]);
+};
+
+$terminer = function(){
+
+    if(isset($_REQUEST['id'])){
+
+        terminerTache((int)$_REQUEST['id']);
+    }
+
+    redirectTo("tache","liste");
 };
 
 $actions = [
