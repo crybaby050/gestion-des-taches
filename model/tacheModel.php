@@ -93,3 +93,20 @@ function deleteTache(int $id): void
         ':id' => $id
     ]);
 }
+
+function getTacheById(int $id): array|false
+{
+    $sql = "SELECT
+                id,
+                libelle,
+                description,
+                date_echeance AS date,
+                etat,
+                id_user
+            FROM tache
+            WHERE id = :id";
+
+    return executeSelect($sql, [
+        ':id' => $id
+    ], true);
+}
