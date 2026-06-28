@@ -61,6 +61,55 @@ $supprimer = function () {
     redirectTo("tache", "liste");
 };
 
+$detail = function(){
+
+    if(!isset($_REQUEST['id'])){
+        redirectTo("tache","liste");
+    }
+
+    $tache = getTacheById((int)$_REQUEST['id']);
+
+    loadView("detail",[
+        "tache"=>$tache
+    ]);
+};
+
+
+$modifier = function(){
+
+    if(!isset($_REQUEST['id'])){
+        redirectTo("tache","liste");
+    }
+
+    $id = (int)$_REQUEST['id'];
+
+    $tache = getTacheById($id);
+
+    $errors = [];
+
+    if($_SERVER['REQUEST_METHOD']=="POST"){
+
+        $errors = validDataTache($_POST);
+
+        if(validate($errors)){
+
+            updateTache(
+                $id,
+                trim($_POST['libelle']),
+                trim($_POST['description']),
+                trim($_POST['date'])
+            );
+
+            redirectTo("tache","liste");
+        }
+    }
+
+    loadView("ajout",[
+        "tache"=>$tache,
+        "errors"=>$errors
+    ]);
+};
+
 $actions = [
     "liste" => $liste,
     "ajout" => $ajout,
