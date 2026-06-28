@@ -84,6 +84,10 @@ $modifier = function(){
 
     $tache = getTacheById($id);
 
+    if(!$tache){
+        redirectTo("tache","liste");
+    }
+
     $errors = [];
 
     if($_SERVER['REQUEST_METHOD']=="POST"){
