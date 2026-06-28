@@ -120,9 +120,12 @@ $terminer = function(){
 };
 
 $actions = [
-    "liste" => $liste,
-    "ajout" => $ajout,
-    "supprimer" => $supprimer
+    "liste"=>$liste,
+    "ajout"=>$ajout,
+    "modifier"=>$modifier,
+    "detail"=>$detail,
+    "supprimer"=>$supprimer,
+    "terminer"=>$terminer
 ];
 
 $action = $_REQUEST["action"] ?? "liste";
