@@ -37,7 +37,7 @@ $ajout = function () {
 
             addTache($libelle, $desc, $date);
 
-            
+            redirectTo("tache", "liste");
         }
     }
 
@@ -48,9 +48,22 @@ $ajout = function () {
     ]);
 };
 
+$supprimer = function () {
+    if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+        redirectTo("tache", "liste");
+    }
+
+    $id = (int) $_GET['id'];
+
+    deleteTache($id);
+
+    redirectTo("tache", "liste");
+};
+
 $actions = [
     "liste" => $liste,
-    "ajout" => $ajout
+    "ajout" => $ajout,
+    "supprimer" => $supprimer
 ];
 
 $action = $_REQUEST["action"] ?? "liste";

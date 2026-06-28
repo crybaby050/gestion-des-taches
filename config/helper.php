@@ -91,3 +91,10 @@ function countTable(string $table): int {
     $sql = "SELECT COUNT(*) AS total FROM $table";
     return (int) executeSelect($sql, [], true)["total"];
 }
+
+
+function redirectTo(string $controller, string $action):void{
+    header('Location:'.WEBROOT."?controller=$controller&action=$action");
+    exit();
+
+}

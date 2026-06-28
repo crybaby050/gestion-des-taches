@@ -81,3 +81,15 @@ function addTache($libelle, $desc, $date)
         ':id_user' => 1
     ]);
 }
+
+
+// Supprimer une tâche
+function deleteTache(int $id): void
+{
+    $sql = "DELETE FROM tache
+            WHERE id = :id";
+
+    executeUpdate($sql, [
+        ':id' => $id
+    ]);
+}
