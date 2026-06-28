@@ -110,3 +110,31 @@ function getTacheById(int $id): array|false
         ':id' => $id
     ], true);
 }
+
+function updateTache(int $id, string $libelle, string $description, string $date): void
+{
+    $sql = "UPDATE tache
+            SET
+                libelle = :libelle,
+                description = :description,
+                date_echeance = :date
+            WHERE id = :id";
+
+    executeUpdate($sql, [
+        ':libelle' => $libelle,
+        ':description' => $description,
+        ':date' => $date,
+        ':id' => $id
+    ]);
+}
+
+function terminerTache(int $id): void
+{
+    $sql = "UPDATE tache
+            SET etat = FALSE
+            WHERE id = :id";
+
+    executeUpdate($sql, [
+        ':id' => $id
+    ]);
+}
