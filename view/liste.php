@@ -130,16 +130,41 @@
 
                         <div class="flex gap-2">
 
+                            <?php if($tache['etat']): ?>
+
                             <a href="<?= path('tache','terminer',['id'=>$tache['id']]) ?>"
                                class="bg-green-200 text-green-700 px-3 py-2 rounded-lg hover:bg-green-300">
                                 <i class="fas fa-check-circle"></i>
                                 Terminer
                             </a>
+                                                        
+                            <?php else: ?>
+                            
+                            <button
+                                disabled
+                                class="bg-gray-300 text-gray-500 px-3 py-2 rounded-lg cursor-not-allowed">
+                                <i class="fas fa-check-circle"></i>
+                                Terminée
+                            </button>
+                            
+                            <?php endif; ?>
 
                             <a href="<?= path('tache','supprimer',['id'=>$tache['id']]) ?>"
                                class="bg-red-200 text-red-700 px-3 py-2 rounded-lg hover:bg-red-300">
                                 <i class="fas fa-trash"></i>
                                 Supprimer
+                            </a>
+
+                            <a href="<?= path('tache','detail',['id'=>$tache['id']]) ?>"
+                               class="bg-blue-200 text-blue-700 px-3 py-2 rounded-lg hover:bg-blue-300">
+                                <i class="fas fa-eye"></i>
+                                Détail
+                            </a>
+                                                    
+                            <a href="<?= path('tache','modifier',['id'=>$tache['id']]) ?>"
+                               class="bg-yellow-200 text-yellow-700 px-3 py-2 rounded-lg hover:bg-yellow-300">
+                                <i class="fas fa-edit"></i>
+                                Modifier
                             </a>
 
                         </div>
